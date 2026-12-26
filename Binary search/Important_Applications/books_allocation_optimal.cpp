@@ -1,5 +1,6 @@
 #include<iostream>
 #include<algorithm>
+#include<vector>
 using namespace std;
 class solution
 {
@@ -9,14 +10,14 @@ class solution
         int i,s=0;
         for(i=0;i<arr.size();i++)
         s+=arr[i];
-        return s
+        return s;
     }
     bool canplace(vector<int>arr,int max,int k)
     {
         int i,n=arr.size();
+        long count=1,pages=0;
         for(i=0;i<n;i++)
         {
-            int count=1,pages=0;
             if(pages+arr[i]<=max)
             {
                 pages+=arr[i];
@@ -27,16 +28,16 @@ class solution
                 pages=arr[i];
             }
         }
-        return count<=m;
+        return count<=k;
     }
     int allocate(vector<int>arr,int k)
     {
         int n=arr.size(),j;
         if(n<k) return -1;
-        int start=*max_element(arr,arr+n),end=sum(arr);
-        while(start<=end)
+        int low=*max_element(arr.begin(),arr.end()),high=sum(arr);
+        while(low<=high)
         { 
-           int mid=(start+end)/2;
+           int mid=(low+high)/2;
            if(canplace(arr,mid,k)) high=mid-1;
            else low=mid+1;
         }
